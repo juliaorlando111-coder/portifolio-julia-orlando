@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Júlia Orlando — Portfólio Pessoal</title>
+  <style>
+    :root {
+      --bg-principal: #45162f;
+      --bg-cartao: #571d3c;
+      --bg-input-info: #612244;
+      --borda: #853560;
+      --destaque: #b882d9;
+      --destaque-hover: #cfa3eb;
+      --texto-claro: #ffffff;
+      --texto-suave: #ebd6e6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-principal);
+      color: var(--texto-claro);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* Menu Fixo no Topo (Acompanha toda a página) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #361024;
+      border-bottom: 1px solid var(--borda);
+      padding: 12px 16px;
+    }
+
+    .menu-container {
+      max-width: 850px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .menu-titulo {
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: var(--destaque);
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--texto-claro);
+      background-color: var(--bg-cartao);
+      border: 1px solid var(--borda);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      background-color: var(--destaque);
+      color: #260a1b;
+      font-weight: bold;
+    }
+
+    /* Contentor Principal */
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--borda);
+      scroll-margin-top: 75px;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .titulo-seccao {
+      font-size: 1.8rem;
+      color: var(--destaque);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Secção Início */
+    .hero {
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .foto-perfil {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 3px solid var(--destaque);
+      background-color: #6a4c7a;
+      margin-bottom: 16px;
+    }
+
+    .saudacao {
+      color: var(--destaque);
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      color: var(--destaque);
+      margin-bottom: 22px;
+    }
+
+    .dados-pessoais {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .dado-item {
+      background-color: var(--bg-input-info);
+      border: 1px solid var(--borda);
+      border-left: 4px solid var(--destaque);
+      padding: 12px 16px;
+      border-radius: 6px;
+    }
+
+    .dado-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--destaque);
+      margin-bottom: 2px;
+    }
+
+    .dado-item strong {
+      font-size: 1rem;
+      color: var(--texto-claro);
+    }
+
+    .texto-apresentacao {
+      text-align: left;
+      color: var(--texto-suave);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .texto-apresentacao p + p {
+      margin-top: 10px;
+    }
+
+    /* Botões de Navegação Rápida nas Secções */
+    .botoes-acao {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      padding: 11px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.92rem;
+      display: inline-block;
+    }
+
+    .btn-primario {
+      background-color: var(--destaque);
+      color: #260a1b;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--destaque-hover);
+    }
+
+    .btn-secundario {
+      background-color: var(--bg-cartao);
+      color: var(--texto-claro);
+      border: 1px solid var(--destaque);
+    }
+
+    .btn-secundario:hover {
+      background-color: var(--destaque);
+      color: #260a1b;
+    }
+
+    /* Tabela de Habilidades */
+    .tabela-wrapper {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-cartao);
+      min-width: 550px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border: 1px solid var(--borda);
+    }
+
+    th {
+      background-color: var(--destaque);
+      color: #260a1b;
+      font-weight: bold;
+    }
+
+    /* Grelha de Projectos (Sem imagens) */
+    .projectos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .projecto-card {
+      background-color: var(--bg-cartao);
+      border: 1px solid var(--borda);
+      border-top: 4px solid var(--destaque);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .projecto-card h3 {
+      color: var(--destaque);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .projecto-card p {
+      color: var(--texto-suave);
+      font-size: 0.92rem;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      background-color: #361024;
+      color: var(--destaque);
+      border: 1px solid var(--borda);
+      padding: 3px 10px;
+      border-radius: 15px;
+    }
+
+    /* Secção de Contacto */
+    .contactos-diretos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .contacto-item {
+      display: block;
+      text-decoration: none;
+      background-color: var(--bg-cartao);
+      border: 1px solid var(--borda);
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    .contacto-item:hover {
+      border-color: var(--destaque);
+      background-color: var(--bg-input-info);
+    }
+
+    .contacto-item small {
+      display: block;
+      color: var(--destaque);
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+
+    .contacto-item span {
+      color: var(--texto-claro);
+      font-weight: 500;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+
+    /* Caixa de Mensagens */
+    .form-box {
+      background-color: var(--bg-cartao);
+      border: 1px solid var(--borda);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .form-box h3 {
+      color: var(--destaque);
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+
+    .form-grupo {
+      margin-bottom: 14px;
+    }
+
+    .form-grupo label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+    }
+
+    .form-grupo input,
+    .form-grupo textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--borda);
+      background-color: #ffffff;
+      color: #260a1b;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-grupo textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn-enviar {
+      padding: 10px 24px;
+      border-radius: 6px;
+      background-color: var(--destaque);
+      color: #260a1b;
+      font-weight: bold;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-enviar:hover {
+      background-color: var(--destaque-hover);
+    }
+
+    /* Horário de Disponibilidade */
+    .horario-box {
+      margin-top: 24px;
+    }
+
+    .horario-box h3 {
+      color: var(--destaque);
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .tabela-horario {
+      min-width: 100%;
+    }
+
+    .tabela-horario th, .tabela-horario td {
+      text-align: center;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      background-color: #361024;
+      border-top: 1px solid var(--borda);
+      color: var(--texto-suave);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .menu-container {
+        justify-content: center;
+      }
+      section {
+        scroll-margin-top: 105px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Fixo Sempre Visível no Topo -->
+  <header>
+    <div class="menu-container">
+      <span class="menu-titulo">☰ Menu</span>
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#projectos">Projectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Secção Início -->
+    <section id="inicio" class="hero">
+      <img src="perfil.jpg" alt="Foto de Júlia Orlando" class="foto-perfil">
+      <p class="saudacao">Olá, eu sou a</p>
+      <h1>Júlia Orlando</h1>
+
+      <div class="dados-pessoais">
+        <div class="dado-item">
+          <span>Nome</span>
+          <strong>Júlia Orlando</strong>
+        </div>
+        <div class="dado-item">
+          <span>Idade</span>
+          <strong>18 anos</strong>
+        </div>
+        <div class="dado-item">
+          <span>Área de interesse</span>
+          <strong>Informática, redes e electricidade</strong>
+        </div>
+      </div>
+
+      <div class="texto-apresentacao">
+        <p>Sou estudante do ITEC, em Maputo, e este portfólio apresenta as minhas competências, os projectos que já realizei e a forma de entrar em contacto comigo.</p>
+        <p>Use o menu de navegação para conhecer cada secção.</p>
+      </div>
+
+      <div class="botoes-acao">
+        <a href="#projectos" class="btn btn-primario">Ver projectos</a>
+        <a href="#contacto" class="btn btn-secundario">Falar comigo</a>
+      </div>
+    </section>
+
+    <!-- Secção Habilidades -->
+    <section id="habilidades">
+      <h2 class="titulo-seccao">As minhas Habilidades</h2>
+
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Competência</th>
+              <th>Nível</th>
+              <th>Experiência</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Redes de computadores</strong></td>
+              <td>Intermédio</td>
+              <td>Projectos na escola</td>
+              <td>Montagem e configuração de redes locais (LAN).</td>
+            </tr>
+            <tr>
+              <td><strong>Componentes de um PC</strong></td>
+              <td>Bom</td>
+              <td>Aulas práticas</td>
+              <td>Identificação e montagem dos componentes do computador.</td>
+            </tr>
+            <tr>
+              <td><strong>Electricidade</strong></td>
+              <td>Básico</td>
+              <td>Aulas práticas</td>
+              <td>Leitura de plantas eléctricas e instalações simples.</td>
+            </tr>
+            <tr>
+              <td><strong>Técnico de informática</strong></td>
+              <td>Intermédio</td>
+              <td>Manutenção na escola</td>
+              <td>Diagnóstico e resolução de problemas em computadores.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="botoes-acao">
+        <a href="#projectos" class="btn btn-primario">Ver projectos</a>
+        <a href="#contacto" class="btn btn-secundario">Falar comigo</a>
+      </div>
+    </section>
+
+    <!-- Secção Projectos (Sem imagens) -->
+    <section id="projectos">
+      <h2 class="titulo-seccao">Os meus Projectos</h2>
+
+      <div class="projectos-grid">
+        <div class="projecto-card">
+          <div>
+            <h3>Projecto de Rede LAN</h3>
+            <p>Planeamento e montagem de uma rede local para uma sala de informática.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Redes LAN</span>
+            <span class="tag">Cablagem</span>
+          </div>
+        </div>
+
+        <div class="projecto-card">
+          <div>
+            <h3>Projecto Integrado</h3>
+            <p>Plano técnico para diagnóstico e recuperação de ficheiros corrompidos.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Sistemas</span>
+            <span class="tag">Recuperação</span>
+          </div>
+        </div>
+
+        <div class="projecto-card">
+          <div>
+            <h3>Componentes de um PC</h3>
+            <p>Estudo, testes e identificação detalhada das peças internas de um computador.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Hardware</span>
+            <span class="tag">Manutenção</span>
+          </div>
+        </div>
+
+        <div class="projecto-card">
+          <div>
+            <h3>PC Aberto</h3>
+            <p>Desmontagem, limpeza, montagem e inspeção interior completa do computador.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Montagem</span>
+            <span class="tag">Diagnóstico</span>
+          </div>
+        </div>
+
+        <div class="projecto-card">
+          <div>
+            <h3>Projecto de Electricidade</h3>
+            <p>Trabalho prático de ligação e organização com o quadro eléctrico.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Electricidade</span>
+            <span class="tag">Prática</span>
+          </div>
+        </div>
+
+        <div class="projecto-card">
+          <div>
+            <h3>Planta Eléctrica</h3>
+            <p>Desenho técnico e esquematização da planta eléctrica de uma sala.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Esquemas</span>
+            <span class="tag">Instalações</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="botoes-acao">
+        <a href="#contacto" class="btn btn-primario">Falar comigo</a>
+        <a href="#inicio" class="btn btn-secundario">Voltar ao início</a>
+      </div>
+    </section>
+
+    <!-- Secção Contacto -->
+    <section id="contacto">
+      <h2 class="titulo-seccao">Contacto</h2>
+
+      <div class="contactos-diretos">
+        <a href="mailto:juliaorlando111@gmail.com" class="contacto-item">
+          <small>E-mail</small>
+          <span>juliaorlando111@gmail.com</span>
+        </a>
+
+        <a href="https://wa.me/258843530805" target="_blank" class="contacto-item">
+          <small>WhatsApp / Telefone</small>
+          <span>+258 843 530 805</span>
+        </a>
+
+        <a href="mailto:juliaorlando111@gmail.com?subject=Contacto%20via%20Portf%C3%B3lio%20-%20Redes%20Sociais" class="contacto-item">
+          <small>Redes Sociais (Facebook / Instagram / GitHub)</small>
+          <span>juliaorlando111@gmail.com</span>
+        </a>
+      </div>
+
+      <!-- Caixa de Mensagens -->
+      <div class="form-box">
+        <h3>Envie-me uma mensagem</h3>
+        <form action="https://formsubmit.co/juliaorlando111@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nova mensagem do teu Portfólio!">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="form-grupo">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" placeholder="O seu nome" required>
+          </div>
+
+          <div class="form-grupo">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="o-seu-email@exemplo.com" required>
+          </div>
+
+          <div class="form-grupo">
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Escreva aqui a sua mensagem..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-enviar">Enviar</button>
+        </form>
+      </div>
+
+      <!-- Horário de Disponibilidade -->
+      <div class="horario-box">
+        <h3>Horário de disponibilidade</h3>
+        <div class="tabela-wrapper">
+          <table class="tabela-horario">
+            <thead>
+              <tr>
+                <th>Dia</th>
+                <th>Início</th>
+                <th>Fim</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Segunda a Quarta</td>
+                <td>14:00</td>
+                <td>17:00</td>
+              </tr>
+              <tr>
+                <td>Quinta e Sexta</td>
+                <td>08:00</td>
+                <td>12:00</td>
+              </tr>
+              <tr>
+                <td>Sábado</td>
+                <td>09:00</td>
+                <td>11:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="botoes-acao">
+        <a href="#projectos" class="btn btn-primario">Ver projectos</a>
+        <a href="#inicio" class="btn btn-secundario">Voltar ao início</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2026 Júlia Orlando — Portfólio Pessoal | ITEC</p>
+  </footer>
+
+</body>
+</html>
